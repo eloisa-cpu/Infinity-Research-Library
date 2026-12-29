@@ -1,0 +1,7 @@
+# Company information, secrets and the local index never go to git (this repository is public).
+.env
+data/
+private/
+.venv/
+__pycache__/
+*.db
