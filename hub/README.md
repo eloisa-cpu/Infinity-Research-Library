@@ -4,7 +4,15 @@ An internal place for company profiles, Drive documents, search, an AI assistant
 
 **This repository is public.** Company data, keys and the search index stay in `hub/private/`, `hub/data/` and `hub/.env`, which git ignores. Keep it that way.
 
-## Try it with sample data
+## Preview on a Mac
+
+```bash
+bash start-mac.sh
+```
+
+Run this in the `hub` folder. It needs nothing installed first, and opens the Hub with sample data. Downloads go into `hub/.tools`.
+
+## Try it with sample data (own Python)
 
 Needs Python 3.10 or newer.
 

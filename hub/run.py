@@ -5,10 +5,22 @@
     python run.py --live          live mode: your Google sign-in and Drive (or set HUB_MODE=live in hub/.env)
     python run.py --reset-sample  start sample mode from fresh sample data
 """
-import argparse, os, sys, threading, webbrowser
+import argparse, os, socket, sys, threading, webbrowser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from app.config import Settings, load_env
+
+
+
+def is_free(port):
+    with socket.socket() as s:
+        if os.name != "nt":
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            s.bind(("127.0.0.1", port)); return True
+        except OSError:
+            return False
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -24,6 +36,11 @@ if __name__ == "__main__":
     if a.reset_sample and os.path.exists(cfg.db_path):
         os.remove(cfg.db_path)                # only demo.db; live data is in hub.db
     port = a.port or cfg.port
+    if not is_free(port):
+        # live mode needs the port that is registered with Google; sample mode can use any
+        port = next((p for p in range(port + 1, port + 20) if is_free(p)), None) if cfg.demo and not a.port else None
+        if port is None:
+            sys.exit("The Hub's port is already in use. Is the Hub already open in another window?")
     import uvicorn
     from app.main import create_app
     app = create_app(cfg)
