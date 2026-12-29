@@ -58,6 +58,7 @@ def create_app(cfg: Settings, ai_client=None, embedder=None):
 
     app = FastAPI(title="Infinity Intelligence Hub", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db, app.state.index, app.state.sessions, app.state.ai = db, index, sessions, ai
+    app.state.demo = demo
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
     @app.middleware("http")

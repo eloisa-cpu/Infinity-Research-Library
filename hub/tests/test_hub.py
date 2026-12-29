@@ -274,7 +274,7 @@ class Demo(unittest.TestCase):
 
     def test_download_keeps_original(self):
         r = self.c["admin"].get("/api/documents/demo-kernels-00001/file")
-        self.assertEqual(r.content, D.Demo().files["demo-kernels-00001"]["data"]); self.assertIn("SAMPLE%20-%20Decode%20kernel%20notes.docx", r.headers["content-disposition"])
+        self.assertEqual(r.content, self.app.state.demo.files["demo-kernels-00001"]["data"]); self.assertIn("SAMPLE%20-%20Decode%20kernel%20notes.docx", r.headers["content-disposition"])
         r = self.c["admin"].get("/api/documents/demo-brief-0000001/file?format=docx")
         self.assertIn(".docx", r.headers["content-disposition"]); self.assertIn("clause 5.1", extract.docx_text(r.content))
         self.assertEqual(self.c["admin"].get("/api/documents/demo-brief-0000001/file?format=exe").status_code, 400)

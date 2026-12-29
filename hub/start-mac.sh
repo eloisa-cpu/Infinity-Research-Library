@@ -27,5 +27,8 @@ if [ ! -f "$T/ready" ] || [ requirements.txt -nt "$T/ready" ]; then
   touch "$T/ready"
 fi
 trap - ERR
-export SSL_CERT_FILE="${SSL_CERT_FILE:-$("$T/venv/bin/python" -m certifi)}"
+if [ -z "$SSL_CERT_FILE" ]; then
+  SSL_CERT_FILE=$("$T/venv/bin/python" -m certifi)
+  export SSL_CERT_FILE
+fi
 exec "$T/venv/bin/python" run.py --sample "$@"
